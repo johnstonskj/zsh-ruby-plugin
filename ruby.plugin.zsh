@@ -79,8 +79,8 @@ ruby_plugin_init() {
 
     path_append_if_exists "${RUBY_PREFIX}/bin"
 
-    export LDFLAGS="-L${RUBY_PREFIX}/lib $LDFLAGS"
-    export CPPFLAGS="-I${RUBY_PREFIX}/include $CPPFLAGS"
+    export LDFLAGS="-L${RUBY_PREFIX}/lib ${LDFLAGS}"
+    export CPPFLAGS="-I${RUBY_PREFIX}/include ${CPPFLAGS}"
     export PKG_CONFIG_PATH="${RUBY_PREFIX}/lib/pkgconfig"    
 }
 .ruby_remember_fn ruby_plugin_init
