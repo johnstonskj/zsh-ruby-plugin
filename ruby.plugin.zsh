@@ -1,11 +1,8 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
 # Plugin Name: ruby
+# Description: Plugin to set up Ruby environment variables.
 # Repository: https://github.com/johnstonskj/zsh-ruby-plugin
-#
-# Description:
-#
-#   Plugin to set up Ruby environment variables.
 #
 # Public variables:
 #
@@ -13,7 +10,9 @@
 #   * \`_ALIASES\`; a list of all aliases defined by the plugin.
 #   * \`_FUNCTIONS\`; a list of all functions defined by the plugin.
 #   * \`_PLUGIN_DIR\`; the directory the plugin is sourced from.
-# * `RUBY_EXAMPLE`; if set it does something magical.
+# * `LDFLAGS`; modified to include Ruby library path.
+# * `CPPFLAGS`; modified to include Ruby include path.
+# * `PKG_CONFIG_PATH`; modified to include Ruby pkgconfig path.
 #
 
 ############################################################################
