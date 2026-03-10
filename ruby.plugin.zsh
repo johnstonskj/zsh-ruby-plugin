@@ -1,8 +1,10 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
-# Plugin Name: ruby
-# Description: Plugin to set up Ruby environment variables.
-# Repository: https://github.com/johnstonskj/zsh-ruby-plugin
+# @name: ruby
+# @brief: Set environment variables for the Ruby programming language.
+# @repository: https://github.com/johnstonskj/zsh-ruby-plugin
+# @version: 0.1.1
+# @license: MIT AND Apache-2.0
 #
 # Public variables:
 #
