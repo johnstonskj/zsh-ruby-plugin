@@ -1,8 +1,10 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
-# @name ruby
-# @description Plugin to set up Ruby environment variables.
-# @repository https://github.com/johnstonskj/zsh-ruby-plugin
+# @name: ruby
+# @brief: Set environment variables for the Ruby programming language.
+# @repository: https://github.com/johnstonskj/zsh-ruby-plugin
+# @version: 0.1.1
+# @license: MIT AND Apache-2.0
 #
 # ### Public Variables
 #
@@ -19,18 +21,21 @@
 ruby_plugin_init() {
     builtin emulate -L zsh
 
-    local ruby_prefix=$(homebrew_formula_prefix ruby)
+    local ruby_prefix="$(homebrew_formula_prefix ruby)"
+    if [[ -n "${ruby_prefix}" ]]; then
+        @zplugins_add_to_path ruby "${ruby_prefix}/bin"
 
-    @zplugins_add_to_path ruby "${ruby_prefix}/bin"
+        @zplugins_envvar_save ruby LDFLAGS
+        export LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
 
-    @zplugins_envvar_save ruby LDFLAGS
-    export LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
+        @zplugins_envvar_save ruby CPPFLAGS
+        export CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
 
-    @zplugins_envvar_save ruby CPPFLAGS
-    export CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
-
-    @zplugins_envvar_save ruby PKG_CONFIG_PATH
-    export PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"    
+        @zplugins_envvar_save ruby PKG_CONFIG_PATH
+        export PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"
+    else
+        log_error "zsh-ruby: could not get root directory for Ruby installation."
+    fi
 }
 
 # @internal
