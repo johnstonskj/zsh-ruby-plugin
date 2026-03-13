@@ -26,13 +26,13 @@ ruby_plugin_init() {
         @zplugins_add_to_path ruby "${ruby_prefix}/bin"
 
         @zplugins_envvar_save ruby LDFLAGS
-        export LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
+        typeset -g LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
 
         @zplugins_envvar_save ruby CPPFLAGS
-        export CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
+        typeset -g CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
 
         @zplugins_envvar_save ruby PKG_CONFIG_PATH
-        export PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"
+        typeset -g PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"
     else
         log_error "zsh-ruby: could not get root directory for Ruby installation."
     fi
