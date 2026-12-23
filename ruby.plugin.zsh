@@ -13,26 +13,25 @@
 # * `PKG_CONFIG_PATH`; modified to include Ruby pkgconfig path.
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+typeset -g CPPFLAGS
+typeset -g LDFLAGS
+typeset -g PKG_CONFIG_PATH
 
 ruby_plugin_init() {
     builtin emulate -L zsh
 
     local ruby_prefix="$(homebrew_formula_prefix ruby)"
     if [[ -n "${ruby_prefix}" ]]; then
-        @zplugins_add_to_path ruby "${ruby_prefix}/bin"
+        zplugins_add_to_path ruby "${ruby_prefix}/bin"
 
-        @zplugins_envvar_save ruby LDFLAGS
-        typeset -g LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
+        zplugins_envvar_save ruby LDFLAGS
+        LDFLAGS="-L${ruby_prefix}/lib ${LDFLAGS}"
 
-        @zplugins_envvar_save ruby CPPFLAGS
-        typeset -g CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
+        zplugins_envvar_save ruby CPPFLAGS
+        CPPFLAGS="-I${ruby_prefix}/include ${CPPFLAGS}"
 
-        @zplugins_envvar_save ruby PKG_CONFIG_PATH
-        typeset -g PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"
+        zplugins_envvar_save ruby PKG_CONFIG_PATH
+        PKG_CONFIG_PATH="${ruby_prefix}/lib/pkgconfig"
     else
         log_error "zsh-ruby: could not get root directory for Ruby installation."
     fi
@@ -42,7 +41,7 @@ ruby_plugin_init() {
 ruby_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore ruby LDFLAGS
-    @zplugins_envvar_restore ruby CPPFLAGS
-    @zplugins_envvar_restore ruby PKG_CONFIG_PATH
+    zplugins_envvar_restore ruby LDFLAGS
+    zplugins_envvar_restore ruby CPPFLAGS
+    zplugins_envvar_restore ruby PKG_CONFIG_PATH
 }
